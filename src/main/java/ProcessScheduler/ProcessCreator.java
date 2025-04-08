@@ -26,6 +26,17 @@ public class ProcessCreator implements Runnable {
 	 */
 	public void run() {
 		// TODO
+		ProcessControlBlock p;
+		synchronized (jobQueue) {
+		while(!jobQueue.getQueue().isEmpty()) {
+		    p = jobQueue.getQueue().remove();
+	     
+		p.setState("ready");
+		readyQueue.add(p);
+		log.addPCB(p);
+		p.setArrivalTime(System.currentTimeMillis());
+		}
+		}
 	}
 
 	public JobQueue getJobQueue() {

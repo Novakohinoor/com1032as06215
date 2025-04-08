@@ -96,7 +96,7 @@ public class Main {
             // Type 'which python3' in Linux (lab machines) to find the path 
             // ** Change it to the origin path for the marking **
 			for (int i = 0; i < loops; i++) {
-				ProcessBuilder pb = new ProcessBuilder("/usr/bin/python3", scriptPath);
+				ProcessBuilder pb = new ProcessBuilder("C:\\Users\\amsh9\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe", scriptPath);
 				long startTime = System.nanoTime();
 				Process p = pb.start();
 				p.waitFor();

@@ -31,6 +31,7 @@ public class taskOneTest {
         TaskOne task = new TaskOne();
         task.executeCommands("sort taskA.csv");
         List<String> output = task.getCommandOutput();
+        output.forEach(System.out::println);
         System.out.println("command output size " + output.size() + ", index 0 = " + output.get(0));
         Assert.assertEquals(22, output.size());
         Assert.assertEquals("Corrosion,44,Ravager,C,Neophyte", output.get(0));
@@ -69,6 +70,7 @@ public class taskOneTest {
         TaskOne task = new TaskOne();
         task.executeCommands("cat taskA.csv | sort | uniq");
         List<String> output = task.getCommandOutput();
+        //output.forEach(System.out::println);
         assertEquals(12, output.size());
         assertEquals("Corrosion,44,Ravager,C,Neophyte", output.get(0));
         assertEquals("Wereblood,23,Chalice,G,Advisor", output.get(11));

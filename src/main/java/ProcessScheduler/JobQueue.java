@@ -1,5 +1,6 @@
 package ProcessScheduler;
 
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
@@ -18,6 +19,8 @@ import java.io.IOException;
 public class JobQueue {
 
 	private Queue<ProcessControlBlock> queue = null;
+	//new variable
+	private String fileName;
 
 	public JobQueue() throws FileNotFoundException {
 		this.queue = new LinkedList<ProcessControlBlock>();
@@ -27,16 +30,33 @@ public class JobQueue {
 	 * @param filePath
 	 * @throws FileNotFoundException
 	 */
-	public void readFile(String filePath) throws FileNotFoundException {
-		File file = null;
-		// TODO
+	public void readFile(String filePath) throws FileNotFoundException, IOException {
+		
+		
 		// Read the file...
 		// Check if the file exists
 		// Reads the InputScript file
-		// adds the process from the file to the queue (use addToQueue())
-	   /*  if (!file.exists()) {
+		// adds the process from the file to the queue (use addToQueue()
+		 File file = null;
+			// TODO
+			file = new File(filePath);
+			fileName = filePath;
+	    if (!file.exists()) {
 	        throw new FileNotFoundException("The file at path " + filePath + " does not exist.");
-	    }*/
+	    }
+	    else {
+		FileReader reader = new FileReader(file);
+		BufferedReader rd = new BufferedReader(reader);
+		String line;
+		String regex = "[,]";
+		 while((line = rd.readLine()) != null) {
+			 if (!line.startsWith("#")) {
+				 String[] array = line.split(regex);
+				 addToQueue(array[0], Integer.valueOf(array[1]), array[2]);
+			 }
+		 }
+		 rd.close();
+		}
 
 	}
 
@@ -47,7 +67,7 @@ public class JobQueue {
 	 */
 	public void addToQueue(String PID, int priority, String processPathFile) {
 		// get the process CPU burst's time, then add to the queue
-		// TODO
+	     queue.add(new ProcessControlBlock(PID, priority,generateBurst(processPathFile), processPathFile));
 	}
 
 	/** 
