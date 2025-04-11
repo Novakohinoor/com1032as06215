@@ -70,7 +70,6 @@ public class taskOneTest {
         TaskOne task = new TaskOne();
         task.executeCommands("cat taskA.csv | sort | uniq");
         List<String> output = task.getCommandOutput();
-        //output.forEach(System.out::println);
         assertEquals(12, output.size());
         assertEquals("Corrosion,44,Ravager,C,Neophyte", output.get(0));
         assertEquals("Wereblood,23,Chalice,G,Advisor", output.get(11));

@@ -40,7 +40,7 @@ public class CPU extends Thread {
 	 */
 	public void run(){
 		// TODO
-		ProcessBuilder pb = new ProcessBuilder("C:\\Users\\amsh9\\AppData\\Local\\Programs\\Python\\Python313\\python.exe", PCB.getProcessPath());
+		ProcessBuilder pb = new ProcessBuilder("/usr/bin/python3", PCB.getProcessPath());
 		
 		pb.redirectErrorStream(true);
 		try {
@@ -55,7 +55,7 @@ public class CPU extends Thread {
 			//p.waitFor();
 			PCB.setExecutionTime(System.currentTimeMillis());
 			PCB.setState("terminated");
-			PCB.addContextSwitch();
+			PCB.addContextSwitch();// context switches at the start is always 1 and gets incremented if more (not 0 to initialize with) so 1 represents what it  should be (0) in the console
 			if(PCB.getQuanta()) {
 		    	Thread.sleep(PCB.getQuantumTime());
 				}
