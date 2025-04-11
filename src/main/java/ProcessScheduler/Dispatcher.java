@@ -28,11 +28,22 @@ public class Dispatcher implements Runnable {
 	* you should ensure the ready queue cannot be modified while a PCB object is being dispatched.
 	*/
 	public void run() {
-		synchronized (readyQueue) {
+		try {
+			Thread.sleep(1);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 		while (!readyQueue.isEmpty()) {
-			scheduler.runAlgorithm();
+			
+			synchronized (readyQueue) {
+			try {
+				scheduler.runAlgorithm();
+			} catch (InterruptedException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
 			setDispatched(true);
-			PCB = readyQueue.remove();
 			}
 		}
 	}

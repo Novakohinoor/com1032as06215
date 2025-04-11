@@ -20,7 +20,7 @@ public class JobQueue {
 
 	private Queue<ProcessControlBlock> queue = null;
 	//new variable
-	private String fileName;
+	
 
 	public JobQueue() throws FileNotFoundException {
 		this.queue = new LinkedList<ProcessControlBlock>();
@@ -31,8 +31,6 @@ public class JobQueue {
 	 * @throws FileNotFoundException
 	 */
 	public void readFile(String filePath) throws FileNotFoundException, IOException {
-		
-		
 		// Read the file...
 		// Check if the file exists
 		// Reads the InputScript file
@@ -40,7 +38,6 @@ public class JobQueue {
 		 File file = null;
 			// TODO
 			file = new File(filePath);
-			fileName = filePath;
 	    if (!file.exists()) {
 	        throw new FileNotFoundException("The file at path " + filePath + " does not exist.");
 	    }

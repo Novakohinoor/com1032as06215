@@ -23,7 +23,7 @@ public class Main {
 	private static long quantum = 50;
 	private static EventLog log = new EventLog();
 
-	public static void main(String[] args) throws FileNotFoundException, InterruptedException {
+	public static void main(String[] args) throws FileNotFoundException, InterruptedException, IOException {
 		// parameters: name_of_file, algorithm, time_quantumn
 		// algorithms: FCFS, RR, Priority
 		String[] parameters = new String[] { "InputScripts2.txt", "RR", "100" };
@@ -49,7 +49,7 @@ public class Main {
 		}
 	}
 
-	public static void initialise(String[] optionalArgs) throws FileNotFoundException {
+	public static void initialise(String[] optionalArgs) throws IOException, FileNotFoundException {
 		if (optionalArgs != null) {
 			algorithm = optionalArgs[1];
 			fileSource = optionalArgs[0];
@@ -96,7 +96,7 @@ public class Main {
             // Type 'which python3' in Linux (lab machines) to find the path 
             // ** Change it to the origin path for the marking **
 			for (int i = 0; i < loops; i++) {
-				ProcessBuilder pb = new ProcessBuilder("C:\\Users\\amsh9\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe", scriptPath);
+				ProcessBuilder pb = new ProcessBuilder("C:\\Users\\amsh9\\AppData\\Local\\Programs\\Python\\Python313\\python.exe", scriptPath);
 				long startTime = System.nanoTime();
 				Process p = pb.start();
 				p.waitFor();

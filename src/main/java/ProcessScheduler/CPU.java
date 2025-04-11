@@ -38,8 +38,36 @@ public class CPU extends Thread {
 	 * 0, Output: Sum is 9)
 	 * 
 	 */
-	public void run() {
+	public void run(){
 		// TODO
+		ProcessBuilder pb = new ProcessBuilder("C:\\Users\\amsh9\\AppData\\Local\\Programs\\Python\\Python313\\python.exe", PCB.getProcessPath());
+		
+		pb.redirectErrorStream(true);
+		try {
+			Process p = pb.start();
+			Thread.sleep(PCB.getCPUBurstTime());
+			BufferedReader in = new BufferedReader(new InputStreamReader(p.getInputStream()));
+			String line;
+			while ((line = in.readLine()) != null) {
+			    PCB.setPCBResult(line);
+			}
+			in.close();
+			//p.waitFor();
+			PCB.setExecutionTime(System.currentTimeMillis());
+			PCB.setState("terminated");
+			PCB.addContextSwitch();
+			if(PCB.getQuanta()) {
+		    	Thread.sleep(PCB.getQuantumTime());
+				}
+			else {
+				Thread.sleep(PCB.getCPUBurstTime());
+			}
+			
+		} catch (IOException e) {
+			
+		} catch (InterruptedException e) {
+			
+		} 
 	}
 
 	public ProcessControlBlock getPCB() {

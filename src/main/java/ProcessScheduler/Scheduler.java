@@ -1,6 +1,7 @@
 package ProcessScheduler;
 
 import java.util.Comparator;
+import java.util.PriorityQueue;
 import java.util.Queue;
 
 public class Scheduler {
@@ -9,6 +10,7 @@ public class Scheduler {
 	private boolean quantumExpired = false;
 	private Queue<ProcessControlBlock> readyQueue = null;
 	private EventLog log = null;
+	
 
 	public Scheduler(Queue<ProcessControlBlock> readyQueue, String schedulerAlgorithm, long timeQuantum, EventLog log) {
 		this.log = log;
@@ -44,8 +46,9 @@ public class Scheduler {
 
 	/**
 	 * Method to run algorithm corresponding to what the runtime arguments specify.
+	 * @throws InterruptedException 
 	 */
-	public int runAlgorithm() {
+	public int runAlgorithm() throws InterruptedException {
 		if (getAlgorithm().equalsIgnoreCase("FCFS")) {
 			FCFS();
 			return 1;
@@ -61,6 +64,30 @@ public class Scheduler {
 	
 	public void priorityScheduling() {
 		// TODO
+		PriorityQueue<ProcessControlBlock> priorityQueue =
+		        new PriorityQueue<>(Comparator.comparingInt(ProcessControlBlock::getPriority).reversed()); // Highest priority first
+		 
+		        priorityQueue.addAll(readyQueue);
+		        
+		    
+		    if (!priorityQueue.isEmpty()) {
+		        ProcessControlBlock pcb = priorityQueue.remove();
+		        readyQueue.remove(pcb);
+		        CPU cpu = new CPU(pcb, log); 
+		        cpu.start();
+		        System.out.println(pcb.getPID() + ": Running");
+		        try {
+		            cpu.join();  
+		            System.out.println(pcb.getPID() + ": Complete, Context Switches: " +
+							pcb.getContextSwitches() + ", Output: " + pcb.getPCBResult() + ", ExecutionTime: " + pcb.getExecutionTime());
+					//log.addPCB(PCB);
+					log.add(pcb.getPID() + ": Complete, Context Switches: " +
+							pcb.getContextSwitches() + ", Output: " + pcb.getPCBResult());
+		        } catch (InterruptedException e) {
+		            e.printStackTrace();
+		        }
+		        log.getCompletionLog();  
+		    } 
 	}
 
 	/**
@@ -68,13 +95,68 @@ public class Scheduler {
 	 */
 	public void FCFS() {
 		// TODO
+		if(!readyQueue.isEmpty()){
+		ProcessControlBlock pcb = readyQueue.remove();
+		CPU cpu = new CPU(pcb,log); 
+		cpu.start();
+		System.out.println(pcb.getPID() + ": Running");
+		 try {
+	            cpu.join(); 
+	            System.out.println(pcb.getPID() + ": Complete, Context Switches: " +
+						pcb.getContextSwitches() + ", Output: " + pcb.getPCBResult() + ", ExecutionTime: " + pcb.getExecutionTime());
+				//log.addPCB(PCB);
+				log.add(pcb.getPID() + ": Complete, Context Switches: " +
+						pcb.getContextSwitches() + ", Output: " + pcb.getPCBResult());
+				
+			
+	        } catch (InterruptedException e) {
+	        }
+		 log.getCompletionLog();
+	}
 	}
 
 	/**
 	 * Round Robin algorithm.
+	 * @throws InterruptedException 
 	 */
-	public void RR() {
+	public void RR() throws InterruptedException {
 		// TODO
+		try {
+			Thread.sleep(1);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		if(!readyQueue.isEmpty()){
+			ProcessControlBlock pcb = readyQueue.remove();
+			CPU cpu = new CPU(pcb,log); 
+			cpu.start();
+			System.out.println(pcb.getPID() + ": Running");
+			if(pcb.getCPUBurstTime() > timeQuantum) {
+
+				pcb.setQuantumExpired(true);
+				pcb.setQuantumTime(timeQuantum);
+				System.out.println(pcb.getPID() + ": Quantum Exceeded");
+				pcb.setCPUBurstTime(pcb.getCPUBurstTime() - timeQuantum);
+				readyQueue.add(pcb);
+				cpu.join();
+				quantumExpired = true;
+		}
+			else {
+				pcb.setQuantumExpired(false);
+				cpu.join();
+				
+				quantumExpired = false;
+				System.out.println(pcb.getPID() + ": Complete, Context Switches: " +
+						pcb.getContextSwitches() + ", Output: " + pcb.getPCBResult() + ", ExecutionTime: " + pcb.getExecutionTime());
+				//log.addPCB(PCB);
+				log.add(pcb.getPID() + ": Complete, Context Switches: " +
+						pcb.getContextSwitches() + ", Output: " + pcb.getPCBResult());
+				
+				log.getCompletionLog();
+				
+			}
+		}
 
 	}
 }

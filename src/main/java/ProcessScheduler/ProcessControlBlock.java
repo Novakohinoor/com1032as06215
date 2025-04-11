@@ -20,6 +20,8 @@ public class ProcessControlBlock {
 	private int contextSwitches = 0;
 	private long executionTime = -1;
 	private long CPUBurstTimeStatic = 0;
+	private boolean quanta = false;
+	private long timequanta = 0;
 
 	/** Constructor assigning input parameters to instance fields. Input parameters read from processInput file.
 	 * @param PID
@@ -143,8 +145,27 @@ public class ProcessControlBlock {
 	 * then you can calcuate the execution time of PCB.
 	 * this method is called when PCB execution is finished.
 	 */
-	public void setExecutionTime() {
+	//public void setExecutionTime(long time) {
 	    // TODO
-	}
+		//executionTime = time - arrivalTime;
+	//}//q
 
+	public void setExecutionTime(long timeMillis) {
+		// TODO Auto-generated method stub
+		executionTime = timeMillis - arrivalTime;
+	}
+	
+	public void setQuantumExpired (Boolean q) {
+	quanta = q;	
+	}
+    public boolean getQuanta() {
+    	return quanta;
+    }
+    public void setQuantumTime (long time) {
+    	timequanta = time;
+    }
+    public long getQuantumTime() {
+    	return timequanta;
+    }
 }
+ 
